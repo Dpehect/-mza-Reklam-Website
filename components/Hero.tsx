@@ -1,0 +1,226 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { HERO_REEL, categoryLabel, workBySlug, type Work } from "@/lib/works";
+import { gsap, prefersReducedMotion, useIsoLayoutEffect } from "@/lib/gsap";
+import { useSite } from "./Providers";
+
+const SEGMENT = 7; // her film kaç saniye görünsün
+
+export default function Hero() {
+  const reel = HERO_REEL.map(workBySlug).filter(Boolean) as Work[];
+  const [active, setActive] = useState(0);
+  const root = useRef<HTMLElement>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  const bars = useRef<(HTMLSpanElement | null)[]>([]);
+  const inView = useRef(true);
+  const { openWork } = useSite();
+
+  // Giriş animasyonu
+  useIsoLayoutEffect(() => {
+    if (!root.current) return;
+    const reduce = prefersReducedMotion();
+    const ctx = gsap.context(() => {
+      if (reduce) {
+        gsap.set(".intro", { display: "none" });
+        return;
+      }
+      const counter = { v: 0 };
+      const num = root.current!.querySelector<HTMLElement>(".intro__num");
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      tl.to(counter, {
+        v: 100,
+        duration: 1.1,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          if (num) num.textContent = String(Math.round(counter.v)).padStart(3, "0");
+        },
+      })
+        .to(".intro__word span", { yPercent: -110, duration: 0.6, ease: "power3.in", stagger: 0.03 }, "-=0.25")
+        .to(".intro", { yPercent: -100, duration: 1.1, ease: "expo.inOut" }, "-=0.1")
+        .fromTo(".hero__media", { scale: 1.25 }, { scale: 1, duration: 2.2 }, "<")
+        .from(".hero__title .line > span", { yPercent: 110, duration: 1.3, stagger: 0.09 }, "-=1.5")
+        .fromTo(".hero__sig path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, "-=0.7")
+        .from([".hero__kicker", ".hero__actions", ".hero__bar"], { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, "-=1.1")
+        .set(".intro", { display: "none" });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  // Kaydırınca hero geri çekilsin
+  useIsoLayoutEffect(() => {
+    if (!root.current || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+      gsap.to(".hero__frame", { yPercent: 18, ease: "none", scrollTrigger: st });
+      gsap.to(".hero__content", { y: -120, opacity: 0, ease: "none", scrollTrigger: { ...st, end: "70% top" } });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  // Görünür değilken videoları durdur
+  useEffect(() => {
+    if (!root.current) return;
+    const io = new IntersectionObserver(([e]) => {
+      inView.current = !!e?.isIntersecting;
+      const v = videos.current[active];
+      if (!v) return;
+      if (inView.current) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(root.current);
+    return () => io.disconnect();
+  }, [active]);
+
+  // Aktif filmi oynat, ilerleme çubuğunu sür, süre dolunca sıradakine geç
+  useEffect(() => {
+    videos.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === active) {
+        v.currentTime = 0;
+        if (inView.current) v.play().catch(() => {});
+      } else {
+        // geçiş bitene kadar eski kare dursun
+        setTimeout(() => v.pause(), 1300);
+      }
+    });
+    // sıradakini ısıt
+    const nextV = videos.current[(active + 1) % reel.length];
+    if (nextV && nextV.preload !== "auto") nextV.preload = "auto";
+
+    let raf = 0;
+    let last = performance.now();
+    let elapsed = 0;
+    const loop = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      const v = videos.current[active];
+      const playing = v && !v.paused && v.readyState > 2;
+      if (playing && inView.current) elapsed += dt;
+      bars.current.forEach((b, i) => {
+        if (!b) return;
+        const p = i < active ? 1 : i === active ? Math.min(elapsed / SEGMENT, 1) : 0;
+        b.style.transform = `scaleX(${p})`;
+      });
+      if (elapsed >= SEGMENT) {
+        setActive((a) => (a + 1) % reel.length);
+        return;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [active, reel.length]);
+
+  const current = reel[active];
+
+  return (
+    <section className="hero" id="top" ref={root}>
+      <div className="hero__frame">
+        <div className="hero__media">
+          {reel.map((w, i) => (
+            <video
+              key={w.slug}
+              ref={(el) => {
+                videos.current[i] = el;
+              }}
+              className={`hero__video${i === active ? " is-active" : ""}`}
+              src={w.video}
+              poster={w.poster}
+              muted
+              loop
+              playsInline
+              autoPlay={i === 0}
+              preload={i === 0 ? "auto" : "metadata"}
+              aria-hidden="true"
+            />
+          ))}
+        </div>
+        <div className="hero__scrim" />
+      </div>
+
+      <div className="intro" aria-hidden="true">
+        <div className="intro__word">
+          {"İMZA".split("").map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </div>
+        <div className="intro__meta label">
+          <span>Reklam filmi & kampanya</span>
+          <span className="intro__num">000</span>
+        </div>
+      </div>
+
+      <div className="hero__content">
+        <p className="label hero__kicker">İMZA REKLAM — Reklam filmi & kampanya stüdyosu, İstanbul</p>
+        <h1 className="hero__title">
+          <span className="line">
+            <span>Her karede</span>
+          </span>
+          <span className="line">
+            <span>
+              bir{" "}
+              <span className="hero__word">
+                imza.
+                <svg className="hero__sig" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength={1} d="M4 30 C 40 10, 70 36, 104 22 S 160 6, 186 24 S 246 34, 296 12" />
+                </svg>
+              </span>
+            </span>
+          </span>
+        </h1>
+        <div className="hero__actions">
+          <a href="#isler" className="btn btn--accent">
+            İşlerimizi İzle
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+          {current && (
+            <button className="btn btn--ghost" onClick={() => openWork(current.slug)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="i-play">
+                <path d="M7 5l12 7-12 7z" />
+              </svg>
+              Bu filmi sesli izle
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="hero__bar">
+        <div className="hero__now" aria-live="polite">
+          <span className="label">Şu an oynuyor</span>
+          {current && (
+            <p key={current.slug}>
+              <strong>{current.title}</strong> — {current.brand}
+              <span className="hero__cat"> · {categoryLabel(current.category)}</span>
+            </p>
+          )}
+        </div>
+        <div className="hero__progress" role="tablist" aria-label="Hero filmleri">
+          {reel.map((w, i) => (
+            <button
+              key={w.slug}
+              role="tab"
+              aria-selected={i === active}
+              aria-label={`${w.title} filmine geç`}
+              onClick={() => setActive(i)}
+            >
+              <em>0{i + 1}</em>
+              <i>
+                <span
+                  ref={(el) => {
+                    bars.current[i] = el;
+                  }}
+                />
+              </i>
+            </button>
+          ))}
+        </div>
+        <a href="#secili-isler" className="hero__scroll label" aria-label="Aşağı kaydır">
+          Kaydır <span />
+        </a>
+      </div>
+    </section>
+  );
+}

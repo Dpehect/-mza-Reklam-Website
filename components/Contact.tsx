@@ -1,0 +1,168 @@
+"use client";
+
+import { useRef, useState, type FormEvent } from "react";
+import { SITE, telHref } from "@/lib/site";
+import { gsap, prefersReducedMotion, useIsoLayoutEffect } from "@/lib/gsap";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+export default function Contact() {
+  const root = useRef<HTMLElement>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
+
+  useIsoLayoutEffect(() => {
+    if (!root.current || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".contact__title .line > span", {
+        yPercent: 110,
+        duration: 1.2,
+        stagger: 0.1,
+        ease: "expo.out",
+        scrollTrigger: { trigger: ".contact__title", start: "top 80%" },
+      });
+      gsap.from([".contact__info > *", ".contact__form"], {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".contact__grid", start: "top 80%" },
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setStatus("sending");
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(json.error ?? "Gönderilemedi");
+      setStatus("sent");
+      form.reset();
+    } catch (err) {
+      setStatus("error");
+      setError(err instanceof Error ? err.message : "Gönderilemedi");
+    }
+  };
+
+  return (
+    <section className="contact" id="iletisim" ref={root} aria-labelledby="contact-title">
+      <div className="wrap">
+        <p className="label section-label">
+          <span>(04)</span> İletişim
+        </p>
+        <h2 id="contact-title" className="contact__title">
+          <span className="line">
+            <span>Bir sonraki filminiz</span>
+          </span>
+          <span className="line">
+            <span>
+              burada <em>başlıyor.</em>
+            </span>
+          </span>
+        </h2>
+
+        <div className="contact__grid">
+          <div className="contact__info">
+            <a className="contact__mail" href={`mailto:${SITE.email}`}>
+              {SITE.email}
+            </a>
+            <dl>
+              <div>
+                <dt className="label">Telefon</dt>
+                <dd>
+                  <a href={telHref(SITE.phone)}>{SITE.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt className="label">Stüdyo</dt>
+                <dd>{SITE.address}</dd>
+              </div>
+              <div>
+                <dt className="label">Takip</dt>
+                <dd className="contact__social">
+                  {SITE.social.map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
+                      {s.label}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <form className="contact__form" onSubmit={onSubmit} noValidate={false}>
+            {status === "sent" ? (
+              <div className="contact__done" role="status">
+                <p className="label">Mesajınız ulaştı</p>
+                <p>Teşekkürler. İki iş günü içinde dönüş yapıyoruz.</p>
+                <button type="button" className="link-btn" onClick={() => setStatus("idle")}>
+                  Yeni mesaj yaz
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="field-row">
+                  <label className="field">
+                    <span className="label">Adınız</span>
+                    <input name="name" required autoComplete="name" />
+                  </label>
+                  <label className="field">
+                    <span className="label">E-posta</span>
+                    <input name="email" type="email" required autoComplete="email" />
+                  </label>
+                </div>
+                <div className="field-row">
+                  <label className="field">
+                    <span className="label">Şirket / Marka</span>
+                    <input name="company" autoComplete="organization" />
+                  </label>
+                  <label className="field">
+                    <span className="label">Ne üzerinde çalışalım?</span>
+                    <select name="topic" defaultValue="Reklam Filmi">
+                      <option>Reklam Filmi</option>
+                      <option>Kampanya</option>
+                      <option>Sosyal Medya İçerikleri</option>
+                      <option>Prodüksiyon Hizmeti</option>
+                      <option>Post-Prodüksiyon</option>
+                      <option>Henüz emin değilim</option>
+                    </select>
+                  </label>
+                </div>
+                <label className="field">
+                  <span className="label">Kısaca anlatın</span>
+                  <textarea name="message" rows={4} required placeholder="Marka, hedef, takvim, aklınızdaki fikir…" />
+                </label>
+                {/* bot tuzağı */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+                <div className="contact__submit">
+                  <button className="btn btn--accent" type="submit" disabled={status === "sending"}>
+                    {status === "sending" ? "Gönderiliyor…" : "Gönder"}
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                  {status === "error" && (
+                    <p className="contact__err" role="alert">
+                      {error}. Dilerseniz doğrudan <a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresine yazın.
+                    </p>
+                  )}
+                </div>
+              </>
+            )}
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
