@@ -5,7 +5,7 @@ import { HERO_REEL, categoryLabel, workBySlug, type Work } from "@/lib/works";
 import { gsap, prefersReducedMotion, useIsoLayoutEffect } from "@/lib/gsap";
 import { useSite } from "./Providers";
 
-const SEGMENT = 7; // her film kaç saniye görünsün
+const SEGMENT = 6.5; // her film kaç saniye görünsün
 
 export default function Hero() {
   const reel = HERO_REEL.map(workBySlug).filter(Boolean) as Work[];
@@ -125,8 +125,8 @@ export default function Hero() {
                 videos.current[i] = el;
               }}
               className={`hero__video${i === active ? " is-active" : ""}`}
-              src={w.video}
-              poster={w.poster}
+              src={w.heroVideo ?? w.video}
+              poster={w.heroPoster ?? w.poster}
               muted
               loop
               playsInline

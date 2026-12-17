@@ -24,6 +24,9 @@ export interface Work {
   description: string;
   video: string;
   poster: string;
+  /** Hero'da dönecek, yazısız/kısa versiyon (opsiyonel) */
+  heroVideo?: string;
+  heroPoster?: string;
 }
 
 const mixkit = (id: number) => ({
@@ -32,6 +35,20 @@ const mixkit = (id: number) => ({
 });
 
 export const WORKS: Work[] = [
+  {
+    slug: "her-sayfada-bir-imza",
+    title: "Her Sayfada Bir İmza",
+    brand: "İMZA REKLAM",
+    category: "reklam-filmi",
+    year: 2026,
+    duration: "0:17",
+    description:
+      "Broşür ve katalog işlerimizin tanıtım filmi. Bakır folyo baskılı kapak, sayfa sayfa açılan bir koleksiyon kataloğu ve yelpaze gibi açılan baskılar.",
+    video: "/media/imza-katalog.mp4",
+    poster: "/media/imza-katalog.jpg",
+    heroVideo: "/media/imza-katalog-hero.mp4",
+    heroPoster: "/media/imza-katalog-hero.jpg",
+  },
   {
     slug: "gun-dogmadan",
     title: "Gün Doğmadan",
@@ -121,17 +138,6 @@ export const WORKS: Work[] = [
     ...mixkit(4043),
   },
   {
-    slug: "kirmizi-saat",
-    title: "Kırmızı Saat",
-    brand: "Arka Otomotiv",
-    category: "reklam-filmi",
-    year: 2023,
-    duration: "0:30",
-    description:
-      "Kapalı bir otoparkta, tek bir kırmızı ışık kaynağıyla çekilen performans filmi.",
-    ...mixkit(44545),
-  },
-  {
     slug: "klaket",
     title: "Klaket",
     brand: "Atölye Sinema Okulu",
@@ -147,7 +153,7 @@ export const WORKS: Work[] = [
 export const workBySlug = (slug: string) => WORKS.find((w) => w.slug === slug);
 
 /** Hero'da art arda dönen filmler */
-export const HERO_REEL = ["isik-kapanmadan", "gun-dogmadan", "ikinci-bakis"];
+export const HERO_REEL = ["her-sayfada-bir-imza", "isik-kapanmadan", "gun-dogmadan"];
 /** Ana sayfadaki büyük vitrin */
 export const SHOWCASE = ["kirmizi-oda", "kontak", "yagmurdan-sonra", "klaket"];
 
