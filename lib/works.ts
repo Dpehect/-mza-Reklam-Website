@@ -50,6 +50,18 @@ export const WORKS: Work[] = [
     heroPoster: "/media/imza-katalog-hero.jpg",
   },
   {
+    slug: "urun-katalogu",
+    title: "Ürün Kataloğu",
+    brand: "İMZA REKLAM",
+    category: "reklam-filmi",
+    year: 2026,
+    duration: "0:15",
+    description:
+      "Mobilya ve dekorasyon koleksiyonu için hazırladığımız ürün kataloğunun tanıtım filmi. Sayfa düzeni, ürün fotoğrafları ve baskı detayları.",
+    video: "/media/urun-katalogu.mp4",
+    poster: "/media/urun-katalogu.jpg",
+  },
+  {
     slug: "gun-dogmadan",
     title: "Gün Doğmadan",
     brand: "Arka Otomotiv",
@@ -155,6 +167,6 @@ export const workBySlug = (slug: string) => WORKS.find((w) => w.slug === slug);
 /** Hero'da art arda dönen filmler */
 export const HERO_REEL = ["her-sayfada-bir-imza", "isik-kapanmadan", "gun-dogmadan"];
 /** Ana sayfadaki büyük vitrin */
-export const SHOWCASE = ["kirmizi-oda", "kontak", "yagmurdan-sonra", "klaket"];
+export const SHOWCASE = ["urun-katalogu", "kirmizi-oda", "kontak", "yagmurdan-sonra"];
 
 export const ABOUT_IMAGE = "https://assets.mixkit.co/videos/50641/50641-thumb-720-0.jpg";

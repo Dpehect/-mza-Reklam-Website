@@ -1731,3 +1731,10 @@ svg {
     display: none;
   }
 }
+
+// açık tonlu videolarda etiketler okunaklı kalsın
+.scard__num,
+.scard__dur,
+.pcard__dur {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
