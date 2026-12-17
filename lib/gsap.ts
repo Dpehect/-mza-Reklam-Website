@@ -7,6 +7,8 @@ import { Flip } from "gsap/Flip";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, Flip);
+  // Mobilde adres çubuğu açılıp kapanınca ScrollTrigger yeniden hesaplamasın (zıplama olmasın)
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 export { gsap, ScrollTrigger, Flip };

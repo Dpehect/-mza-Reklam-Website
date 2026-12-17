@@ -1702,6 +1702,23 @@ svg {
   }
 }
 
+// Dokunmatik cihazlarda GPU'yu yoran efektleri hafiflet
+@media (hover: none), (pointer: coarse) {
+  .grain {
+    animation: none;
+    inset: 0;
+  }
+  .btn--ghost,
+  .pcard__tag {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(12, 12, 11, 0.55);
+  }
+  .hero__frame {
+    will-change: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
