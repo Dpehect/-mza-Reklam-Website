@@ -27,6 +27,8 @@ export interface Work {
   /** Hero'da dönecek, yazısız/kısa versiyon (opsiyonel) */
   heroVideo?: string;
   heroPoster?: string;
+  /** Hero'da başlık okunsun diye video parlaklığı (0–1). Açık tonlu videolar için. */
+  heroDim?: number;
 }
 
 const mixkit = (id: number) => ({
@@ -60,6 +62,8 @@ export const WORKS: Work[] = [
       "Mobilya ve dekorasyon koleksiyonu için hazırladığımız ürün kataloğunun tanıtım filmi. Sayfa düzeni, ürün fotoğrafları ve baskı detayları.",
     video: "/media/urun-katalogu.mp4",
     poster: "/media/urun-katalogu.jpg",
+    heroVideo: "/media/urun-katalogu-hero.mp4",
+    heroDim: 0.5,
   },
   {
     slug: "gun-dogmadan",
@@ -164,8 +168,14 @@ export const WORKS: Work[] = [
 
 export const workBySlug = (slug: string) => WORKS.find((w) => w.slug === slug);
 
-/** Hero'da art arda dönen filmler */
-export const HERO_REEL = ["her-sayfada-bir-imza", "isik-kapanmadan", "gun-dogmadan"];
+/**
+ * Hero'da art arda dönen filmler: videosu /media altında olan (yani kendi
+ * yaptığımız) bütün işler, WORKS'teki sırayla. Yeni bir iş eklediğinizde
+ * hero'ya kendiliğinden girer. Hiç yoksa yedek liste kullanılır.
+ */
+const isOwn = (w: Work) => w.video.startsWith("/media/");
+const FALLBACK_REEL = ["isik-kapanmadan", "gun-dogmadan", "ikinci-bakis"];
+export const HERO_REEL = WORKS.some(isOwn) ? WORKS.filter(isOwn).map((w) => w.slug) : FALLBACK_REEL;
 /** Ana sayfadaki büyük vitrin */
 export const SHOWCASE = ["urun-katalogu", "kirmizi-oda", "kontak", "yagmurdan-sonra"];
 

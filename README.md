@@ -68,7 +68,7 @@ Kendi filmlerinizi koymak için:
 
 1. Videoyu `public/media/film-adi.mp4`, kapak karesini `public/media/film-adi.jpg` olarak ekleyin (web için 1080p, H.264, ~4–8 Mbps, sessiz hero için ses kanalını silin).
 2. `lib/works.ts` içinde ilgili işin `video` ve `poster` alanlarını `/media/...` yapın.
-3. Hero'da dönecek filmler `HERO_REEL`, vitrindekiler `SHOWCASE` dizisinden seçilir.
+3. Videosu `/media/...` olan her iş **hero'da kendiliğinden sırayla döner** (WORKS'teki sırayla, her film sonuna kadar oynar, en fazla 14 sn). Hero'da başlıkla çakışmasın diye kısa/yazısız bir versiyon varsa `heroVideo`, açık tonlu bir videoysa `heroDim: 0.5` verin. Vitrindekiler `SHOWCASE` dizisinden seçilir.
 
 İletişim bilgileri: `lib/site.ts` veya `.env.local`.
 

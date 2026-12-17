@@ -5,7 +5,8 @@ import { HERO_REEL, categoryLabel, workBySlug, type Work } from "@/lib/works";
 import { gsap, prefersReducedMotion, useIsoLayoutEffect } from "@/lib/gsap";
 import { useSite } from "./Providers";
 
-const SEGMENT = 6.5; // her film kaç saniye görünsün
+const MAX_SEGMENT = 14; // bir film en fazla kaç saniye görünsün
+const FALLBACK_SEGMENT = 7; // süre henüz bilinmiyorsa
 
 export default function Hero() {
   const reel = HERO_REEL.map(workBySlug).filter(Boolean) as Work[];
@@ -97,12 +98,15 @@ export default function Hero() {
       const v = videos.current[active];
       const playing = v && !v.paused && v.readyState > 2;
       if (playing && inView.current) elapsed += dt;
+      // her film baştan sona oynasın (sona 0.35 sn kala geçiş başlar)
+      const dur = v && Number.isFinite(v.duration) && v.duration > 0 ? v.duration - 0.35 : FALLBACK_SEGMENT;
+      const seg = Math.min(dur, MAX_SEGMENT);
       bars.current.forEach((b, i) => {
         if (!b) return;
-        const p = i < active ? 1 : i === active ? Math.min(elapsed / SEGMENT, 1) : 0;
+        const p = i < active ? 1 : i === active ? Math.min(elapsed / seg, 1) : 0;
         b.style.transform = `scaleX(${p})`;
       });
-      if (elapsed >= SEGMENT) {
+      if (reel.length > 1 && elapsed >= seg) {
         setActive((a) => (a + 1) % reel.length);
         return;
       }
@@ -132,6 +136,7 @@ export default function Hero() {
               playsInline
               autoPlay={i === 0}
               preload={i === 0 ? "auto" : "metadata"}
+              style={w.heroDim ? { filter: `brightness(${w.heroDim})` } : undefined}
               aria-hidden="true"
             />
           ))}
