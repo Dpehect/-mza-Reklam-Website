@@ -6,31 +6,31 @@ import { gsap, prefersReducedMotion, useIsoLayoutEffect } from "@/lib/gsap";
 
 const SERVICES = [
   {
-    t: "Reklam Filmi",
-    d: "Televizyon, sinema ve dijital için senaryodan teslime kadar tam prodüksiyon. Kısa, net, akılda kalan.",
-    work: "gun-dogmadan",
+    t: "Katalog & Broşür",
+    d: "Ürün kataloglarından sezon broşürlerine; sayfa düzeni, ürün fotoğrafı ve baskı tek elden.",
+    work: "katalog",
   },
   {
-    t: "Kampanya & Konsept",
-    d: "Tek bir fikirden doğan, her mecrada aynı sesle konuşan kampanyalar. Strateji ile yaratıcı aynı masada.",
-    work: "kirmizi-oda",
+    t: "Kartvizit & Kurumsal Kimlik",
+    d: "Logo, kartvizit, antetli kâğıt, zarf ve dosya. Markanızın her parçası aynı dili konuşsun.",
+    work: "kurumsal-kimlik",
   },
   {
-    t: "Sosyal Medya İçerikleri",
-    d: "Dikey ekran için baştan düşünülmüş seri içerikler. İlk iki saniyede durduran, sonuna kadar izletilen.",
-    work: "basamak",
+    t: "Afiş, Roll-up & El İlanı",
+    d: "Etkinlik, fuar ve kampanyalar için uzaktan okunan, dikkat çeken baskılar.",
+    work: "roll-up",
   },
   {
-    t: "Prodüksiyon Hizmeti",
-    d: "Ekip, ekipman, mekân ve izinler. Ajansınızın fikrini sete taşıyacak eksiksiz yapım desteği.",
-    work: "isik-kapanmadan",
+    t: "Ambalaj, Etiket & Promosyon",
+    d: "Kutudan etikete, kalemden bez çantaya; ürününüzü ve markanızı taşıyan her yüzey.",
+    work: "ambalaj-kutu",
   },
   {
-    t: "Post-Prodüksiyon",
-    d: "Kurgu, renk, ses tasarımı ve grafik. Filmin son halini bulduğu, en sessiz ama en titiz aşama.",
-    work: "yagmurdan-sonra",
+    t: "Animasyon & Reklam Filmi",
+    d: "Ürünlerinizi ve işlerinizi anlatan kısa tanıtım filmleri, 3D animasyonlar ve sosyal medya videoları.",
+    work: "her-sayfada-bir-imza",
   },
-];
+]
 
 export default function Services() {
   const root = useRef<HTMLElement>(null);
@@ -87,7 +87,7 @@ export default function Services() {
           <h2 id="svc-title" className="h-display">
             Ne yapıyoruz
           </h2>
-          <p className="svc__intro">Fikrin ilk cümlesinden yayındaki son kareye kadar, aynı ekip.</p>
+          <p className="svc__intro">Tasarımdan baskıya, fikirden ekrana kadar aynı ekip.</p>
         </div>
 
         <ul className="svc__list" onMouseLeave={() => setHover(null)}>

@@ -1,11 +1,14 @@
-import { SITE } from "@/lib/site";
+import { SITE, telHref } from "@/lib/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="ftr">
       <div className="wrap ftr__top">
-        <p className="label">© {year} İMZA REKLAM</p>
+        <p className="label">© {year} İMZA REKLAM · Adana</p>
+        <a href={telHref(SITE.phone)} className="ftr__tel">
+          {SITE.phone}
+        </a>
         <nav className="ftr__links" aria-label="Alt menü">
           <a href="#isler">İşler</a>
           <a href="#hakkimizda">Hakkımızda</a>

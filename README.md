@@ -1,6 +1,6 @@
 # İMZA REKLAM
 
-Reklam filmi ve kampanya ajansı sitesi. Next.js 15 (App Router), TypeScript, SCSS, GSAP (ScrollTrigger + Flip), Lenis.
+Adana’da katalog, broşür, kartvizit ve her türlü baskı ile animasyon ve reklam videosu üreten İMZA REKLAM’ın sitesi. Next.js 15 (App Router), TypeScript, SCSS, GSAP (ScrollTrigger + Flip), Lenis.
 
 ## Başlangıç
 
@@ -63,14 +63,13 @@ vercel --prod   # canlı yayın
 
 ## İçerik
 
-Tüm işler `lib/works.ts` içinde. **Markalar ve işler yer tutucudur**; videolar Mixkit'in ücretsiz lisanslı gerçek çekim kliplerinden hotlink edilir.
-Kendi filmlerinizi koymak için:
+Tüm işler `lib/works.ts` içinde; videolar `public/media` altında. Yeni iş eklemek için:
 
 1. Videoyu `public/media/film-adi.mp4`, kapak karesini `public/media/film-adi.jpg` olarak ekleyin (web için 1080p, H.264, ~4–8 Mbps, sessiz hero için ses kanalını silin).
 2. `lib/works.ts` içinde ilgili işin `video` ve `poster` alanlarını `/media/...` yapın.
 3. Videosu `/media/...` olan her iş **hero'da kendiliğinden sırayla döner** (WORKS'teki sırayla, her film sonuna kadar oynar, en fazla 14 sn). Hero'da başlıkla çakışmasın diye kısa/yazısız bir versiyon varsa `heroVideo`, açık tonlu bir videoysa `heroDim: 0.5` verin. Vitrindekiler `SHOWCASE` dizisinden seçilir.
 
-İletişim bilgileri: `lib/site.ts` veya `.env.local`.
+İletişim bilgileri (telefon, konum koordinatları, e-posta): `lib/site.ts` veya `.env.local`. SEO metinleri ve yapılandırılmış veri (Schema.org, konum dahil): `app/layout.tsx`.
 
 ## Tasarım
 

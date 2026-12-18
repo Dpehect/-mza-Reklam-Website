@@ -3,18 +3,59 @@ import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/instrument-sans/index.css";
 import "lenis/dist/lenis.css";
 import "./globals.scss";
-import { SITE } from "@/lib/site";
+import { SITE, mapsHref } from "@/lib/site";
+
+const TITLE = "İMZA REKLAM — Adana Reklam Ajansı | Katalog, Broşür, Kartvizit, Reklam Filmi";
+const DESCRIPTION =
+  "Adana’da katalog, broşür, kartvizit, afiş, roll-up, ambalaj ve etiket tasarımı ve baskısı; animasyon ve reklam videosu üreten reklam ajansı. Tasarımdan baskıya tek adres.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: "İMZA REKLAM — Reklam filmi & kampanya stüdyosu",
-  description:
-    "İMZA REKLAM; reklam filmi, kampanya, sosyal medya içerikleri ve prodüksiyon hizmeti veren İstanbul merkezli yaratıcı stüdyo.",
+  title: { default: TITLE, template: "%s | İMZA REKLAM" },
+  description: DESCRIPTION,
+  applicationName: SITE.name,
+  keywords: [
+    "Adana reklam ajansı",
+    "Adana matbaa",
+    "katalog baskı",
+    "katalog tasarımı",
+    "broşür baskı",
+    "kartvizit baskı",
+    "kurumsal kimlik tasarımı",
+    "afiş baskı",
+    "roll-up banner",
+    "el ilanı baskı",
+    "ambalaj ve kutu baskı",
+    "etiket baskı",
+    "restoran menüsü baskı",
+    "davetiye baskı",
+    "promosyon ürünleri",
+    "animasyon",
+    "reklam filmi",
+    "tanıtım videosu",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "İMZA REKLAM — Her karede bir imza.",
-    description: "Reklam filmi, kampanya ve sosyal medya içerikleri.",
+    title: "İMZA REKLAM — Katalog, broşür, kartvizit ve reklam filmi",
+    description: DESCRIPTION,
+    url: "/",
+    siteName: SITE.name,
     type: "website",
     locale: "tr_TR",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "İMZA REKLAM — bakır folyo baskılı katalog" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "İMZA REKLAM — Adana Reklam Ajansı",
+    description: DESCRIPTION,
+    images: ["/og.jpg"],
+  },
+  robots: { index: true, follow: true },
+  other: {
+    "geo.region": "TR-01",
+    "geo.placename": "Adana",
+    "geo.position": `${SITE.geo.lat};${SITE.geo.lng}`,
+    ICBM: `${SITE.geo.lat}, ${SITE.geo.lng}`,
   },
 };
 
@@ -23,10 +64,54 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+const SERVICES = [
+  "Katalog tasarımı ve baskısı",
+  "Broşür tasarımı ve baskısı",
+  "Kartvizit ve kurumsal kimlik",
+  "Afiş ve poster baskısı",
+  "El ilanı baskısı",
+  "Roll-up banner",
+  "Ambalaj ve kutu tasarımı",
+  "Etiket baskısı",
+  "Restoran menüsü",
+  "Davetiye baskısı",
+  "Sticker ve çıkartma",
+  "Magnet baskısı",
+  "Fatura ve evrak baskısı",
+  "Promosyon ürünleri",
+  "Animasyon ve reklam filmi",
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE.url}/#isletme`,
+  name: SITE.name,
+  description: DESCRIPTION,
+  url: SITE.url,
+  image: `${SITE.url}/og.jpg`,
+  logo: `${SITE.url}/icon.svg`,
+  telephone: SITE.phone.replace(/\s/g, ""),
+  email: SITE.email,
+  address: { "@type": "PostalAddress", addressLocality: "Seyhan", addressRegion: "Adana", addressCountry: "TR" },
+  geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+  hasMap: mapsHref,
+  areaServed: [{ "@type": "City", name: "Adana" }, { "@type": "Country", name: "Türkiye" }],
+  knowsAbout: SERVICES,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Hizmetler",
+    itemListElement: SERVICES.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+  },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr">
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        {children}
+      </body>
     </html>
   );
 }

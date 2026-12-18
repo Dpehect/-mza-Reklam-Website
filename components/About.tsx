@@ -5,22 +5,22 @@ import { ABOUT_IMAGE } from "@/lib/works";
 import { gsap, prefersReducedMotion, useIsoLayoutEffect } from "@/lib/gsap";
 
 const STATEMENT =
-  "İMZA, markaların akılda kalan anlarını çeken bir reklam filmi ve kampanya stüdyosu. Fikirden sete, kurgudan yayına kadar her işi aynı küçük ekip yürütür. Bu yüzden ekranda gördüğünüz film, ilk toplantıda konuştuğumuz fikrin ta kendisidir.";
+  "İMZA REKLAM, Adana’da katalog, broşür, kartvizit ve her türlü basılı işi tasarlayıp basan; markalar için animasyon ve reklam videoları üreten bir reklam ajansı. Tasarımı da baskıyı da aynı ekip yürütür. Bu yüzden elinize ulaşan iş, ilk toplantıda konuştuğumuz fikrin ta kendisidir.";
 
 const PRINCIPLES = [
   {
-    t: "Önce fikir",
-    d: "Kamera açılmadan önce tek cümleyle anlatılabilen bir fikir ararız. Bulamadıysak çekmeyiz.",
+    t: "Önce tasarım",
+    d: "Her işe kâğıda geçmeden önce düzen, tipografi ve renkle başlarız. İyi bir baskı, iyi bir tasarımı taşır.",
   },
   {
-    t: "Küçük ekip, tam prodüksiyon",
-    d: "Yönetmen, yapımcı ve kurgucu ilk günden masada. Arada aracı yok, yolda kaybolan fikir yok.",
+    t: "Tasarımdan baskıya tek adres",
+    d: "Tasarım, prova, baskı ve teslim aynı çatı altında. Arada aracı yok; renkte ve ölçüde sürpriz yok.",
   },
   {
-    t: "Her ekran için ayrı ritim",
-    d: "Televizyon, sinema, dikey ekran. Aynı hikâye, her kanalda kendi temposuyla kurgulanır.",
+    t: "Basılıdan ekrana",
+    d: "Kataloğunuzu animasyona, broşürünüzü reklam videosuna çeviririz. Aynı kimlik, her mecrada.",
   },
-];
+]
 
 export default function About() {
   const root = useRef<HTMLElement>(null);
@@ -81,8 +81,8 @@ export default function About() {
         <div className="about__grid">
           <figure className="about__photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ABOUT_IMAGE} alt="Stüdyoda bir çekim: ışık kurulumu, kamera ve ekip" loading="lazy" />
-            <figcaption className="label">Stüdyo günü — Lera Moda, 2025</figcaption>
+            <img src={ABOUT_IMAGE} alt="Açık meşe masada İMZA REKLAM baskısı katalog ve broşürler" loading="lazy" />
+            <figcaption className="label">Katalog & broşür baskısı — İMZA REKLAM</figcaption>
           </figure>
 
           <div className="about__side">

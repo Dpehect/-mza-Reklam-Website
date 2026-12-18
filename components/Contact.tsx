@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { SITE, telHref } from "@/lib/site";
+import { SITE, mapsEmbed, mapsHref, telHref, waHref } from "@/lib/site";
 import { gsap, prefersReducedMotion, useIsoLayoutEffect } from "@/lib/gsap";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -63,7 +63,7 @@ export default function Contact() {
         </p>
         <h2 id="contact-title" className="contact__title">
           <span className="line">
-            <span>Bir sonraki filminiz</span>
+            <span>Bir sonraki işiniz</span>
           </span>
           <span className="line">
             <span>
@@ -80,13 +80,21 @@ export default function Contact() {
             <dl>
               <div>
                 <dt className="label">Telefon</dt>
-                <dd>
+                <dd className="contact__phone">
                   <a href={telHref(SITE.phone)}>{SITE.phone}</a>
+                  <a className="contact__wa" href={waHref(SITE.phone)} target="_blank" rel="noreferrer">
+                    WhatsApp’tan yazın →
+                  </a>
                 </dd>
               </div>
               <div>
-                <dt className="label">Stüdyo</dt>
-                <dd>{SITE.address}</dd>
+                <dt className="label">Adres</dt>
+                <dd>
+                  <a href={mapsHref} target="_blank" rel="noreferrer">
+                    {SITE.address} — Haritada aç ↗
+                  </a>
+                  <span className="contact__geo">{SITE.geo.dms}</span>
+                </dd>
               </div>
               <div>
                 <dt className="label">Takip</dt>
@@ -99,6 +107,15 @@ export default function Contact() {
                 </dd>
               </div>
             </dl>
+            <div className="contact__map">
+              <iframe
+                src={mapsEmbed}
+                title="İMZA REKLAM konumu — Adana"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </div>
 
           <form className="contact__form" onSubmit={onSubmit} noValidate={false}>
@@ -129,19 +146,20 @@ export default function Contact() {
                   </label>
                   <label className="field">
                     <span className="label">Ne üzerinde çalışalım?</span>
-                    <select name="topic" defaultValue="Reklam Filmi">
-                      <option>Reklam Filmi</option>
-                      <option>Kampanya</option>
-                      <option>Sosyal Medya İçerikleri</option>
-                      <option>Prodüksiyon Hizmeti</option>
-                      <option>Post-Prodüksiyon</option>
+                    <select name="topic" defaultValue="Katalog & Broşür">
+                      <option>Katalog & Broşür</option>
+                      <option>Kartvizit & Kurumsal Kimlik</option>
+                      <option>Afiş, Roll-up & El İlanı</option>
+                      <option>Ambalaj & Etiket</option>
+                      <option>Promosyon Ürünleri</option>
+                      <option>Animasyon & Reklam Filmi</option>
                       <option>Henüz emin değilim</option>
                     </select>
                   </label>
                 </div>
                 <label className="field">
                   <span className="label">Kısaca anlatın</span>
-                  <textarea name="message" rows={4} required placeholder="Marka, hedef, takvim, aklınızdaki fikir…" />
+                  <textarea name="message" rows={4} required placeholder="Ne bastırmak ya da anlatmak istiyorsunuz? Adet, ölçü, takvim…" />
                 </label>
                 {/* bot tuzağı */}
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />

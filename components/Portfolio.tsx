@@ -78,9 +78,9 @@ export default function Portfolio() {
             <span>(02)</span> Portföy
           </p>
           <h2 id="port-title" className="h-display">
-            Filmler &amp;
+            Baskı &amp;
             <br />
-            kampanyalar
+            reklam filmleri
           </h2>
           <div className="port__filters" role="group" aria-label="Kategoriye göre filtrele">
             {([{ id: "tumu", label: "Tümü" }, ...CATEGORIES] as { id: Filter; label: string }[]).map((c) => (

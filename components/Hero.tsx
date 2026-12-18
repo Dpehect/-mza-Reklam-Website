@@ -151,13 +151,13 @@ export default function Hero() {
           ))}
         </div>
         <div className="intro__meta label">
-          <span>Reklam filmi & kampanya</span>
+          <span>Baskı & animasyon</span>
           <span className="intro__num">000</span>
         </div>
       </div>
 
       <div className="hero__content">
-        <p className="label hero__kicker">İMZA REKLAM — Reklam filmi & kampanya stüdyosu, İstanbul</p>
+        <p className="label hero__kicker">İMZA REKLAM — Katalog, broşür, kartvizit & reklam filmi · Adana</p>
         <h1 className="hero__title">
           <span className="line">
             <span>Her karede</span>
