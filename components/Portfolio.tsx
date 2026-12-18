@@ -21,12 +21,10 @@ export default function Portfolio() {
   const visible = WORKS.filter((w) => filter === "tumu" || w.category === filter);
   const visibleSlugs = visible.map((w) => w.slug);
 
-  const counts: Record<Filter, number> = {
-    tumu: WORKS.length,
-    "reklam-filmi": WORKS.filter((w) => w.category === "reklam-filmi").length,
-    kampanya: WORKS.filter((w) => w.category === "kampanya").length,
-    "sosyal-medya": WORKS.filter((w) => w.category === "sosyal-medya").length,
-  };
+  const counts = Object.fromEntries([
+    ["tumu", WORKS.length],
+    ...CATEGORIES.map((c) => [c.id, WORKS.filter((w) => w.category === c.id).length]),
+  ]) as Record<Filter, number>;
 
   const choose = (f: Filter) => {
     if (f === filter || !grid.current) return;

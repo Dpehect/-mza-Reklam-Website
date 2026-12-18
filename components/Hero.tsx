@@ -186,7 +186,7 @@ export default function Hero() {
               <svg viewBox="0 0 24 24" aria-hidden="true" className="i-play">
                 <path d="M7 5l12 7-12 7z" />
               </svg>
-              Bu filmi sesli izle
+              Bu filmi izle
             </button>
           )}
         </div>
@@ -202,7 +202,7 @@ export default function Hero() {
             </p>
           )}
         </div>
-        <div className="hero__progress" role="tablist" aria-label="Hero filmleri">
+        <div className={`hero__progress${reel.length > 6 ? " is-many" : ""}`} role="tablist" aria-label="Hero filmleri">
           {reel.map((w, i) => (
             <button
               key={w.slug}
@@ -211,7 +211,7 @@ export default function Hero() {
               aria-label={`${w.title} filmine geç`}
               onClick={() => setActive(i)}
             >
-              <em>0{i + 1}</em>
+              <em>{String(i + 1).padStart(2, "0")}</em>
               <i>
                 <span
                   ref={(el) => {

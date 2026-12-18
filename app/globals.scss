@@ -623,6 +623,21 @@ svg {
     }
   }
 }
+.hero__progress.is-many {
+  gap: 0.3rem;
+  width: clamp(12rem, 32vw, 30rem);
+  button {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  em {
+    visibility: hidden;
+  }
+  button[aria-selected="true"] em {
+    visibility: visible;
+  }
+}
 .hero__scroll {
   display: flex;
   align-items: center;
