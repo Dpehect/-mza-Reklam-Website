@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/instrument-sans/index.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
 import "lenis/dist/lenis.css";
 import "./globals.scss";
 import { SITE, mapsHref } from "@/lib/site";
@@ -92,7 +93,6 @@ const jsonLd = {
   image: `${SITE.url}/og.jpg`,
   logo: `${SITE.url}/icon.svg`,
   telephone: SITE.phone.replace(/\s/g, ""),
-  email: SITE.email,
   address: { "@type": "PostalAddress", addressLocality: "Seyhan", addressRegion: "Adana", addressCountry: "TR" },
   geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   hasMap: mapsHref,

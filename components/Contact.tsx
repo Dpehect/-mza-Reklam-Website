@@ -74,15 +74,14 @@ export default function Contact() {
 
         <div className="contact__grid">
           <div className="contact__info">
-            <a className="contact__mail" href={`mailto:${SITE.email}`}>
-              {SITE.email}
+            <a className="contact__mail" href={telHref(SITE.phone)}>
+              {SITE.phone}
             </a>
             <dl>
               <div>
-                <dt className="label">Telefon</dt>
-                <dd className="contact__phone">
-                  <a href={telHref(SITE.phone)}>{SITE.phone}</a>
-                  <a className="contact__wa" href={waHref(SITE.phone)} target="_blank" rel="noreferrer">
+                <dt className="label">WhatsApp</dt>
+                <dd>
+                  <a href={waHref(SITE.phone)} target="_blank" rel="noreferrer">
                     WhatsApp’tan yazın →
                   </a>
                 </dd>
@@ -162,7 +161,7 @@ export default function Contact() {
                   </button>
                   {status === "error" && (
                     <p className="contact__err" role="alert">
-                      {error}. Dilerseniz doğrudan <a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresine yazın.
+                      {error}. Dilerseniz doğrudan <a href={telHref(SITE.phone)}>{SITE.phone}</a> numarasından bize ulaşın.
                     </p>
                   )}
                 </div>

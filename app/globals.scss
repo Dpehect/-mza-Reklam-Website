@@ -1518,30 +1518,72 @@ svg {
   }
 }
 .ftr__mark {
-  font-family: var(--f-display);
-  font-stretch: 125%;
-  font-weight: 800;
-  font-size: 30.5vw;
-  line-height: 0.74;
-  letter-spacing: -0.035em;
-  text-align: center;
-  color: var(--ink);
-  margin-bottom: -0.035em;
-  user-select: none;
-  white-space: nowrap;
-  padding-top: 0.12em;
-}
-.ftr__i {
   position: relative;
-  display: inline-block;
-  i {
-    position: absolute;
-    left: 50%;
-    top: -0.1em;
-    width: var(--stem, 0.2em);
-    aspect-ratio: 1;
-    transform: translateX(calc(-50% + 0.018em));
-    background: var(--accent);
+  display: grid;
+  justify-items: center;
+  padding: clamp(2rem, 5vw, 4.5rem) var(--pad) clamp(2.5rem, 6vw, 5rem);
+  user-select: none;
+  overflow: hidden;
+}
+.ftr__word {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(7rem, 27vw, 30rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding: 0.08em 0.12em 0;
+  opacity: 0;
+  transform: translateY(0.12em);
+  transition:
+    opacity 1.4s var(--ease),
+    transform 1.6s var(--ease);
+  .is-in & {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ftr__sig {
+  width: min(78vw, 1300px);
+  height: clamp(3rem, 9vw, 9rem);
+  margin-top: clamp(-6rem, -8vw, -2.5rem);
+  overflow: visible;
+  path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.2s var(--ease-io) 0.5s;
+  }
+  .is-in & path {
+    stroke-dashoffset: 0;
+  }
+}
+.ftr__sub {
+  margin-top: clamp(1rem, 2vw, 1.8rem);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease) 1.4s;
+  .is-in & {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ftr__word,
+  .ftr__sub {
+    opacity: 1;
+    transform: none;
+  }
+  .ftr__sig path {
+    stroke-dashoffset: 0;
   }
 }
 

@@ -24,7 +24,8 @@ export async function POST(req: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "E-posta adresi geçersiz" }, { status: 422 });
 
   const key = process.env.RESEND_API_KEY;
-  if (!key) {
+  const to = process.env.CONTACT_TO;
+  if (!key || !to) {
     console.log("[iletişim formu]", { name, email, company, topic, message });
     return NextResponse.json({ ok: true });
   }
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.CONTACT_FROM ?? "İMZA REKLAM <onboarding@resend.dev>",
-      to: [process.env.CONTACT_TO ?? "merhaba@imzareklam.com"],
+      to: [to],
       reply_to: email,
       subject: `Yeni proje: ${topic || "Genel"} — ${name}${company ? ` (${company})` : ""}`,
       html: `<p><b>${esc(name)}</b> &lt;${esc(email)}&gt;${company ? ` — ${esc(company)}` : ""}</p><p><b>Konu:</b> ${esc(topic)}</p><p>${esc(message).replace(/\n/g, "<br>")}</p>`,
