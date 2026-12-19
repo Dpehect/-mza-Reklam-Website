@@ -7,11 +7,6 @@ export const SITE = {
   phone: process.env.NEXT_PUBLIC_PHONE ?? "+90 506 032 72 70",
   address: process.env.NEXT_PUBLIC_ADDRESS ?? "Seyhan, Adana",
   geo: { lat: 36.989694, lng: 35.325361, dms: "36°59'22.9\"N 35°19'31.3\"E" },
-  social: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "Vimeo", href: "https://vimeo.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-  ],
 };
 
 export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${SITE.geo.lat},${SITE.geo.lng}`;

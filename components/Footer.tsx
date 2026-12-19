@@ -15,13 +15,6 @@ export default function Footer() {
           <a href="#hizmetler">Hizmetler</a>
           <a href="#iletisim">İletişim</a>
         </nav>
-        <nav className="ftr__links" aria-label="Sosyal medya">
-          {SITE.social.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
-              {s.label}
-            </a>
-          ))}
-        </nav>
         <a href="#top" className="label ftr__up">
           Başa dön ↑
         </a>

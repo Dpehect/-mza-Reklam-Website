@@ -96,16 +96,6 @@ export default function Contact() {
                   <span className="contact__geo">{SITE.geo.dms}</span>
                 </dd>
               </div>
-              <div>
-                <dt className="label">Takip</dt>
-                <dd className="contact__social">
-                  {SITE.social.map((s) => (
-                    <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
-                      {s.label}
-                    </a>
-                  ))}
-                </dd>
-              </div>
             </dl>
             <div className="contact__map">
               <iframe
