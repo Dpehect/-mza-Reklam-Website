@@ -1,4 +1,5 @@
 import { SITE, telHref } from "@/lib/site";
+import FooterMark from "./FooterMark";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -19,6 +20,7 @@ export default function Footer() {
           Başa dön ↑
         </a>
       </div>
+      <FooterMark />
     </footer>
   );
 }

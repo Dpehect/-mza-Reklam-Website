@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/instrument-sans/index.css";
+import "@fontsource/cormorant-garamond/400.css";
 import "lenis/dist/lenis.css";
 import "./globals.scss";
 import { SITE, mapsHref } from "@/lib/site";
